@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --celeste-primary: #91E0FC;
+  --celeste-secondary: #B4EAFD;
+  --bg-app: #F8FCFF;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFF8FD;
+  --text-primary: #111827;
+  --text-secondary: #64748B;
+  --border-color: #DCEBF2;
+  --contrast-dark: #111827;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+.dark {
+  --bg-app: #0B1117;
+  --bg-surface: #111A22;
+  --bg-subtle: #16222D;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --border-color: #1F2F3E;
+  --contrast-dark: #91E0FC;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+.app-dvh {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, var(--safe-bottom));
+}
+
+.safe-pt {
+  padding-top: var(--safe-top);
+}
+
+/* Subtle minimalist scrollbars */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.25) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.25);
+  border-radius: 999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.42);
+}
+
+@keyframes cielFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cielPulseSoft {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-fade-up {
+  animation: cielFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pulse-soft {
+  animation: cielPulseSoft 1.4s ease-in-out infinite;
+}

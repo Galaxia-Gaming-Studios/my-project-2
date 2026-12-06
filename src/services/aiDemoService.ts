@@ -348,18 +348,35 @@ Si quieres, podemos profundizar ahora en cómo probar este comportamiento en un 
       ? 'He reformulado la propuesta con un enfoque aún más conciso y orientado a ejecución inmediata.'
       : 'He preparado una respuesta estructurada combinando claridad visual y próximos pasos concretos.';
 
+  const multimodalBlocks: MultimodalBlock[] = [
+    {
+      id: createId('mm'),
+      kind: 'callout',
+      title: `Respuesta generada con ${model.name}`,
+      subtitle: tools.length > 0 ? `Herramientas activas: ${tools.length}` : 'Modo conversacional estándar',
+      accent: 'celeste',
+      body: alternateGreeting,
+    },
+  ];
+
+  if (attachments.length > 0) {
+    multimodalBlocks.unshift({
+      id: createId('mm'),
+      kind: 'metric-grid',
+      title: 'Contexto multimodal procesado',
+      subtitle: `${attachments.length} elemento(s) analizado(s)`,
+      accent: 'celeste',
+      items: attachments.slice(0, 3).map((att) => ({
+        label: att.kind.toUpperCase(),
+        value: att.name,
+        detail: att.mimeType,
+      })),
+    });
+  }
+
   return {
     thinkingSteps,
-    multimodalBlocks: [
-      {
-        id: createId('mm'),
-        kind: 'callout',
-        title: `Respuesta generada con ${model.name}`,
-        subtitle: tools.length > 0 ? `Herramientas activas: ${tools.length}` : 'Modo conversacional estándar',
-        accent: 'celeste',
-        body: alternateGreeting,
-      },
-    ],
+    multimodalBlocks,
     content: `${personaPrefix}Entendido respecto a **"${prompt.slice(0, 120)}${prompt.length > 120 ? '…' : ''}"**.${attachmentNote}
 
 ### Enfoque recomendado

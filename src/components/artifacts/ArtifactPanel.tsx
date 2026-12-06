@@ -12,11 +12,14 @@ import { useChat, usePlatform, useToast } from '@/context';
 import { CodeBlock, MarkdownRenderer } from '@/components/messages';
 
 export function ArtifactPanel() {
-  const { artifacts, activeArtifactId, closeArtifact } = useChat();
+  const { artifacts, activeArtifactId, openArtifact, closeArtifact } = useChat();
   const { copyText, exportFile } = usePlatform();
   const toast = useToast();
 
   const artifact = artifacts.find((a) => a.id === activeArtifactId);
+  const siblingArtifacts = artifact
+    ? artifacts.filter((a) => a.conversationId === artifact.conversationId)
+    : [];
   const canPreview = artifact?.type === 'html' || artifact?.type === 'markdown';
 
   const [tab, setTab] = useState<'preview' | 'code'>(
@@ -95,6 +98,29 @@ export function ArtifactPanel() {
           <X className="w-4 h-4" />
         </button>
       </div>
+
+      {/* Sibling Artifact Switcher */}
+      {siblingArtifacts.length > 1 && (
+        <div className="flex items-center gap-1.5 px-4 py-2 overflow-x-auto thin-scrollbar border-b border-[#DCEBF2] dark:border-[#1F2F3E] bg-white/70 dark:bg-[#0F1720]">
+          {siblingArtifacts.map((sib) => {
+            const active = sib.id === artifact.id;
+            return (
+              <button
+                key={sib.id}
+                type="button"
+                onClick={() => openArtifact(sib.id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[#B4EAFD]/65 dark:bg-[#91E0FC]/20 text-[#111827] dark:text-[#91E0FC]'
+                    : 'text-[#64748B] hover:text-[#111827] dark:hover:text-[#F1F5F9] hover:bg-[#EFF8FD] dark:hover:bg-[#16222D]'
+                }`}
+              >
+                {sib.title}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Toolbar */}
       <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-[#F8FCFF] dark:bg-[#111A22] border-b border-[#DCEBF2] dark:border-[#1F2F3E]">
